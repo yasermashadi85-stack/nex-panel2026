@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEX PANEL | نکس پنل خدمات مجازی</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo">N</span><div><b>NEX PANEL</b><small>نکس پنل خدمات مجازی</small></div></div><div id="userbar"></div></header>
+<main>
+<section class="hero"><div><span class="eyebrow">NEX PANEL</span><h1>خدمات مجازی، سریع و مطمئن</h1><p>خدمات شبکه‌های اجتماعی با سفارش آسان و کیف پول اختصاصی</p></div><div class="hero-mark">NEX<span>.</span></div></section>
+<section id="auth" class="panel">
+ <h2>ورود یا ثبت‌نام</h2><div class="grid2"><label>شماره موبایل<input id="phone" placeholder="09123456789" inputmode="tel"></label><label>رمز عبور<input id="password" type="password" placeholder="حداقل ۸ کاراکتر"></label></div>
+ <div class="actions"><button onclick="login()">ورود</button><button class="secondary" onclick="register()">ثبت‌نام</button></div><p id="authmsg" class="msg"></p>
+</section>
+<section id="shop" class="hidden">
+ <div class="sectionhead"><div><span class="eyebrow">STORE</span><h2>فروشگاه خدمات</h2></div><div class="wallet">کیف پول <b id="wallet">۰ تومان</b></div></div>
+ <div class="toolbar"><input id="search" placeholder="جستجوی سرویس..." oninput="renderServices()"><select id="category" onchange="renderServices()"><option value="">همه دسته‌بندی‌ها</option></select></div>
+ <div id="services" class="services"></div>
+ <section class="panel"><div class="sectionhead"><h2>سفارش‌های من</h2><button class="secondary small" onclick="loadOrders()">بروزرسانی وضعیت</button></div><div id="orders"></div></section>
+</section>
+<section id="admin" class="panel hidden">
+ <div class="sectionhead"><div><span class="eyebrow">ADMIN</span><h2>مدیریت نکس پنل</h2></div><span class="pill">مدیریت</span></div>
+ <div class="admin-grid">
+  <div><h3>همگام‌سازی خدمات</h3><button onclick="syncServices()">دریافت خدمات از API</button><p id="syncmsg" class="msg"></p></div>
+  <div><h3>شارژ کیف پول</h3><label>شماره موبایل<input id="chargephone" placeholder="0912..."></label><label>مبلغ (تومان)<input id="chargeamount" type="number" min="1"></label><label>توضیحات<input id="chargenote" placeholder="شارژ کیف پول"></label><button onclick="chargeWallet()">ثبت شارژ</button><p id="chargemsg" class="msg"></p></div>
+  <div><h3>نرخ دلار به تومان</h3><p class="muted">دریافت خودکار از منبع تنظیم‌شده در سرور</p><button onclick="refreshFx()">بروزرسانی نرخ ارز</button><p id="fxmsg" class="msg"></p></div>
+  <div><h3>کاربران</h3><button class="secondary" onclick="loadUsers()">نمایش کاربران</button><div id="users"></div></div>
+ </div>
+</section>
+</main>
+<footer>© NEX PANEL — خدمات مجازی</footer>
+<div id="modal" class="modal hidden"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><h2 id="modalname"></h2><p id="modaldesc" class="muted"></p><label>لینک صفحه<input id="orderlink" placeholder="https://..."></label><label>تعداد<input id="orderqty" type="number" min="1"></label><p id="orderprice" class="price"></p><button onclick="submitOrder()">ثبت سفارش</button><p id="ordermsg" class="msg"></p></div></div>
+<script src="/app.js"></script>
+</body></html>
